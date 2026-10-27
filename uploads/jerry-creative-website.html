@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="pap">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jerry Creative — Cinematic Production, Branding &amp; 3D Visualization, Aruba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --paper:#f4f8fd;
+    --line:#e2eaf5;
+    --ink:#0a1220;
+    --ink-soft:#54607a;
+    --blue:#0046ff;
+    --blue-deep:#0033bf;
+    --glow:#5ab4ff;
+    --glow-soft:rgba(0,70,255,0.16);
+    --violet:#7f2fff;
+    --cyan:#00c2ff;
+    --mono:'JetBrains Mono', monospace;
+    --gold:#c9a227;
+    --gold-soft:rgba(201,162,39,0.16);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--white);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    cursor:auto;
+  }
+
+  /* ---------- AMBIENT BLOBS (wow layer) ---------- */
+  .blob-layer{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
+  .blob{position:absolute; border-radius:50%; filter:blur(70px); opacity:0.35; will-change:transform;}
+  .blob.b1{width:480px; height:480px; background:radial-gradient(circle, var(--blue), transparent 70%); top:-160px; left:-120px; animation:floatBlob 16s ease-in-out infinite;}
+  .blob.b2{width:420px; height:420px; background:radial-gradient(circle, var(--violet), transparent 70%); top:30%; right:-160px; animation:floatBlob 20s ease-in-out infinite reverse;}
+  .blob.b3{width:380px; height:380px; background:radial-gradient(circle, var(--cyan), transparent 70%); bottom:-140px; left:20%; animation:floatBlob 18s ease-in-out infinite;}
+  @keyframes floatBlob{
+    0%,100%{transform:translate(0,0) scale(1);}
+    33%{transform:translate(40px,-30px) scale(1.08);}
+    66%{transform:translate(-30px,25px) scale(0.94);}
+  }
+  header, .hero, .section, footer, .fab-wa{position:relative; z-index:1;}
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.16,.8,.3,1), transform .7s cubic-bezier(.16,.8,.3,1);}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+  .reveal-stagger.in-view .r-item:nth-child(1){transition-delay:.05s;}
+  .reveal-stagger.in-view .r-item:nth-child(2){transition-delay:.14s;}
+  .reveal-stagger.in-view .r-item:nth-child(3){transition-delay:.23s;}
+  .reveal-stagger.in-view .r-item:nth-child(4){transition-delay:.32s;}
+  .reveal-stagger .r-item{opacity:0; transform:translateY(24px); transition:opacity .6s cubic-bezier(.16,.8,.3,1), transform .6s cubic-bezier(.16,.8,.3,1);}
+  .reveal-stagger.in-view .r-item{opacity:1; transform:translateY(0);}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    background:var(--ink); overflow:hidden; white-space:nowrap; padding:13px 0;
+    border-bottom:1px solid #1c2740;
+  }
+  .marquee-track{display:inline-flex; gap:48px; animation:marqueeScroll 26s linear infinite;}
+  .marquee-track span{
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:0.92rem;
+    color:rgba(255,255,255,0.9); display:inline-flex; align-items:center; gap:14px;
+    text-transform:uppercase; letter-spacing:0.04em;
+  }
+  .marquee-track span::after{content:"✦"; color:var(--glow); font-size:0.8rem;}
+  @keyframes marqueeScroll{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .marquee-track{animation:none;}
+    .blob{animation:none;}
+  }
+  h1,h2,h3,.disp{
+    font-family:'Space Grotesk', sans-serif;
+    letter-spacing:-0.02em;
+    line-height:1.02;
+  }
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    transition:box-shadow .3s ease;
+  }
+  header.scrolled{box-shadow:0 8px 30px rgba(10,18,32,0.08);}
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:78px; gap:20px;
+  }
+  .logo{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    display:flex; flex-direction:column; line-height:1.05;
+    flex-shrink:0;
+  }
+  .logo .logo-main{font-size:1.08rem; letter-spacing:-0.01em;}
+  .logo .logo-main span{color:var(--blue);}
+  .logo .logo-sub{
+    font-family:var(--mono); font-size:0.56rem; font-weight:600;
+    letter-spacing:0.18em; color:var(--gold); margin-top:3px;
+  }
+  .nav-links{display:flex; gap:30px; align-items:center;}
+  .nav-links a{
+    font-size:0.95rem; font-weight:500; color:var(--ink);
+    position:relative; padding:4px 0; white-space:nowrap;
+  }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:2px;
+    background:var(--blue); transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    background:linear-gradient(135deg, #0a0a0a, #1e1e1e);
+    border:1px solid var(--gold);
+    color:#fff; padding:10px 22px; border-radius:999px;
+    font-weight:600; font-size:0.9rem;
+    transition:box-shadow .25s ease;
+  }
+  .nav-cta:hover{box-shadow:0 0 0 3px var(--gold-soft);}
+  .lang-switch{
+    display:flex; gap:2px; background:#eef2f9; border-radius:999px; padding:3px; flex-shrink:0;
+  }
+  .lang-switch button{
+    border:none; background:none; padding:7px 12px; border-radius:999px;
+    font-size:0.8rem; font-weight:600; color:var(--ink-soft); cursor:pointer;
+    transition:background .2s ease, color .2s ease;
+  }
+  .lang-switch button.active{background:#fff; color:var(--blue-deep); box-shadow:0 2px 6px rgba(10,18,32,0.08);}
+  .menu-btn{display:none; background:none; border:none; cursor:pointer;}
+  .menu-btn svg{width:26px; height:26px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:110px 0 90px;
+    background:radial-gradient(600px 400px at 82% 18%, var(--glow-soft), transparent 70%);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(0,70,255,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,70,255,0.07) 1px, transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:linear-gradient(to bottom, black 55%, transparent 100%);
+    mask-image:linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+  .hero::after{
+    content:""; position:absolute; left:0; right:0; height:2px; z-index:1;
+    background:linear-gradient(90deg, transparent, var(--cyan), transparent);
+    opacity:0.7; box-shadow:0 0 12px 2px var(--cyan);
+    animation:scanline 5s linear infinite;
+  }
+  @keyframes scanline{
+    0%{top:8%;}
+    50%{top:88%;}
+    100%{top:8%;}
+  }
+  @media (prefers-reduced-motion:reduce){ .hero::after{animation:none;} }
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono);
+    font-size:0.8rem; font-weight:500; color:var(--blue-deep);
+    background:#eef4ff; border:1px solid #d8e6ff;
+    padding:7px 14px; border-radius:8px; margin-bottom:26px;
+  }
+  .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 4px var(--glow-soft);}
+  .eyebrow .cursor{display:inline-block; animation:blink 1s step-end infinite; color:var(--blue);}
+  @keyframes blink{0%,49%{opacity:1;} 50%,100%{opacity:0;}}
+
+  .tech-stack{display:flex; gap:10px; flex-wrap:wrap; margin-top:34px;}
+  .tech-chip{
+    font-family:var(--mono); font-size:0.72rem; font-weight:600; letter-spacing:0.02em;
+    color:var(--blue-deep); background:#fff; border:1px solid #d3e2ff;
+    padding:7px 12px; border-radius:7px; display:inline-flex; align-items:center; gap:6px;
+    box-shadow:0 2px 10px rgba(0,70,255,0.06);
+  }
+  .tech-chip::before{content:"▹"; color:var(--cyan);}
+  .hero h1{
+    font-size:clamp(2.6rem, 5.4vw, 4.6rem);
+    font-weight:700;
+    max-width:760px;
+  }
+  .hero h1 .u{
+    text-decoration:none;
+    background:linear-gradient(90deg, var(--blue), var(--cyan), var(--violet), var(--blue));
+    background-size:300% auto;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:gradientSweep 5s ease-in-out infinite;
+  }
+  @keyframes gradientSweep{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+  .hero p.lead{
+    margin-top:26px; max-width:540px; font-size:1.1rem; color:var(--ink-soft); line-height:1.62;
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;}
+  .btn-glow{
+    position:relative; display:inline-flex; align-items:center; gap:10px;
+    background:linear-gradient(100deg, var(--blue), #2f7bff 45%, var(--violet));
+    background-size:220% auto;
+    color:#fff; font-weight:600; font-size:1rem;
+    padding:16px 30px; border-radius:12px; border:none; cursor:pointer;
+    box-shadow:0 0 0 0 rgba(0,70,255,0.55), 0 14px 32px rgba(0,70,255,0.28);
+    animation:pulseGlow 2.6s ease-in-out infinite, btnGradient 4s ease infinite;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-glow:hover{transform:translateY(-3px) scale(1.02); box-shadow:0 0 0 0 rgba(0,70,255,0.55), 0 20px 40px rgba(0,70,255,0.4);}
+  @keyframes btnGradient{
+    0%,100%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+  }
+  @keyframes pulseGlow{
+    0%{box-shadow:0 0 0 0 rgba(0,70,255,0.45);}
+    70%{box-shadow:0 0 0 16px rgba(0,70,255,0);}
+    100%{box-shadow:0 0 0 0 rgba(0,70,255,0);}
+  }
+  .btn-ghost{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:16px 26px; border-radius:12px; font-weight:600; font-size:1rem;
+    border:1.5px solid var(--line); color:var(--ink);
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .btn-ghost:hover{border-color:var(--blue); background:#f6f9ff;}
+
+  .hero-visual{
+    position:relative; height:420px; display:flex; align-items:center; justify-content:center;
+  }
+  .lens{
+    position:absolute; border-radius:50%; border:1.5px solid #cfe0fb;
+    transition:transform .3s ease-out;
+  }
+  .lens.l1{width:320px; height:320px;}
+  .lens.l2{width:230px; height:230px; border-color:#a9c8fb;}
+  .lens.l3{
+    width:150px; height:150px; background:
+      radial-gradient(circle at 35% 30%, #7fb4ff, var(--blue) 55%, var(--blue-deep) 100%);
+    box-shadow:0 20px 60px rgba(0,70,255,0.35), 0 0 0 14px #f4f8fd;
+  }
+  .lens.l3::after{
+    content:""; position:absolute; inset:18px; border-radius:50%;
+    background:radial-gradient(circle at 40% 35%, rgba(255,255,255,0.55), transparent 60%);
+  }
+  .orbit-tag{
+    position:absolute; background:#fff; border:1px solid var(--line); border-radius:12px;
+    padding:10px 14px; font-size:0.82rem; font-weight:600; box-shadow:0 12px 30px rgba(10,18,32,0.08);
+    display:flex; align-items:center; gap:8px;
+    transition:transform .3s ease-out;
+  }
+  .orbit-tag.t1{top:12px; left:-6px;}
+  .orbit-tag.t2{bottom:26px; right:-14px;}
+  .orbit-tag .sw{width:8px; height:8px; border-radius:50%; background:var(--blue);}
+  .orbit-tag{font-family:var(--mono); font-size:0.75rem;}
+
+  /* ---------- SECTION HEADS ---------- */
+  .section{padding:100px 0;}
+  .section.alt{background:var(--paper);}
+  .head{max-width:640px; margin-bottom:56px;}
+  .head h2{font-size:clamp(2rem, 3.4vw, 2.9rem); font-weight:700; position:relative; padding-bottom:20px;}
+  .head h2::after{content:""; position:absolute; left:0; bottom:0; width:46px; height:3px; background:var(--gold); border-radius:2px;}
+  .head p{margin-top:16px; color:var(--ink-soft); font-size:1.05rem; line-height:1.6;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:22px;
+  }
+  .svc-card{
+    position:relative;
+    background:#fff; border:1px solid var(--line); border-radius:18px; padding:32px 26px;
+    transition:transform .3s cubic-bezier(.16,.8,.3,1), box-shadow .3s ease, border-color .3s ease;
+    overflow:hidden;
+  }
+  .svc-card::before{
+    content:""; position:absolute; inset:0; border-radius:18px; padding:1.5px;
+    background:linear-gradient(135deg, var(--blue), var(--violet), var(--cyan));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;
+    opacity:0; transition:opacity .3s ease;
+  }
+  .svc-card:hover{
+    transform:translateY(-8px) scale(1.015);
+    box-shadow:0 28px 55px rgba(10,18,32,0.12);
+    border-color:transparent;
+  }
+  .svc-card:hover::before{opacity:1;}
+  .svc-icon{
+    width:52px; height:52px; border-radius:14px;
+    background:linear-gradient(145deg, #eaf2ff, #dbe9ff);
+    display:flex; align-items:center; justify-content:center; margin-bottom:22px;
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .svc-card:hover .svc-icon{transform:scale(1.12) rotate(-6deg);}
+  .svc-icon svg{width:26px; height:26px; stroke:var(--blue-deep);}
+  .svc-num{
+    font-family:var(--mono); font-size:0.78rem; font-weight:700; color:var(--gold);
+    letter-spacing:0.05em; margin-bottom:14px; display:block;
+  }
+  .svc-card h3{font-size:1.15rem; font-weight:600; margin-bottom:10px; font-family:'Inter',sans-serif;}
+  .svc-card p{font-size:0.93rem; color:var(--ink-soft); line-height:1.55; margin-bottom:16px;}
+  .svc-list{list-style:none; display:flex; flex-direction:column; gap:8px;}
+  .svc-list li{
+    font-size:0.86rem; color:var(--ink); font-weight:500;
+    display:flex; align-items:center; gap:8px;
+  }
+  .svc-list li::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--gold); flex-shrink:0;}
+
+  /* ---------- PORTFOLIO ---------- */
+  .port-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:20px;
+  }
+  .port-card{
+    position:relative; border-radius:20px; overflow:hidden; aspect-ratio:3/4;
+    display:flex; align-items:flex-end; padding:22px;
+    isolation:isolate; cursor:pointer;
+    transition:transform .4s cubic-bezier(.16,.8,.3,1), box-shadow .4s ease;
+  }
+  .port-card:hover{transform:translateY(-10px) scale(1.02); box-shadow:0 30px 60px rgba(10,18,32,0.28);}
+  .port-card::before{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background-size:200% 200%;
+    transition:background-position .6s ease;
+  }
+  .port-card:hover::before{background-position:100% 100%;}
+  .port-card.p1::before{background-image:linear-gradient(160deg,#0a1220 0%, #17306e 55%, #0046ff 130%);}
+  .port-card.p2::before{background-image:linear-gradient(160deg,#0a1220 0%, #3b1e6e 55%, #7f2fff 130%);}
+  .port-card.p3::before{background-image:linear-gradient(160deg,#0a1220 0%, #0e4a6e 55%, #00b3d9 130%);}
+  .port-card.p4::before{background-image:linear-gradient(160deg,#0a1220 0%, #6e2e12 55%, #ff8a2f 130%);}
+  .port-card .glowshape{
+    position:absolute; inset:0; z-index:-1; opacity:0.5; mix-blend-mode:screen;
+    background:radial-gradient(120px 120px at 75% 20%, rgba(255,255,255,0.5), transparent 70%);
+  }
+  .port-card .shine{
+    position:absolute; top:0; left:-60%; width:40%; height:100%; z-index:2;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,0.25), transparent);
+    transform:skewX(-20deg); transition:left .7s ease;
+  }
+  .port-card:hover .shine{left:130%;}
+  .port-tag{
+    font-family:var(--mono);
+    font-size:0.7rem; font-weight:600; letter-spacing:0.02em;
+    color:rgba(255,255,255,0.75); margin-bottom:6px;
+  }
+  .port-card h4{color:#fff; font-size:1.15rem; font-weight:600; font-family:'Space Grotesk',sans-serif;}
+  .port-card .arrow{
+    position:absolute; top:20px; right:20px; width:34px; height:34px; border-radius:50%;
+    background:rgba(255,255,255,0.16); display:flex; align-items:center; justify-content:center;
+    transition:transform .25s ease, background .25s ease;
+  }
+  .port-card:hover .arrow{background:rgba(255,255,255,0.32); transform:rotate(45deg);}
+  .port-card .arrow svg{width:16px; height:16px; stroke:#fff;}
+
+  /* ---------- WHY ---------- */
+  .why-wrap{display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center;}
+  .why-list{display:flex; flex-direction:column; gap:26px; margin-top:8px;}
+  .why-item{display:flex; gap:18px;}
+  .why-item .num{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1rem; color:var(--blue);
+    width:38px; height:38px; border-radius:10px; background:#eef4ff;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .why-item h3{font-size:1.05rem; font-weight:600; margin-bottom:4px;}
+  .why-item p{font-size:0.93rem; color:var(--ink-soft); line-height:1.55;}
+  .why-visual{
+    background:linear-gradient(155deg, #060606, #1c1c1c 120%);
+    border:1px solid rgba(201,162,39,0.25);
+    border-radius:24px; padding:44px; color:#fff; min-height:420px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    position:relative; overflow:hidden;
+  }
+  .why-visual::after{
+    content:""; position:absolute; width:280px; height:280px; border-radius:50%;
+    background:radial-gradient(circle, rgba(201,162,39,0.35), transparent 65%);
+    top:-80px; right:-80px;
+  }
+  .why-visual .big{font-family:'Space Grotesk',sans-serif; font-size:3.4rem; font-weight:700; color:var(--gold);}
+  .why-visual .cap{font-size:0.95rem; color:rgba(255,255,255,0.65); margin-top:8px;}
+  .why-stats{display:flex; gap:36px; position:relative; z-index:1;}
+
+  /* ---------- CONTACT / CTA ---------- */
+  .cta-band{
+    border-radius:28px; background:var(--paper); border:1px solid var(--line);
+    padding:64px 56px; display:flex; align-items:center; justify-content:space-between; gap:40px;
+    flex-wrap:wrap;
+  }
+  .cta-band h2{font-size:clamp(1.8rem,3vw,2.4rem); font-weight:700; max-width:480px;}
+  .cta-band p{color:var(--ink-soft); margin-top:12px; max-width:440px;}
+  .cta-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-wa{
+    display:inline-flex; align-items:center; gap:10px; background:#1ea952; color:#fff;
+    font-weight:600; padding:16px 26px; border-radius:12px; transition:transform .2s ease, background .2s ease;
+  }
+  .btn-wa:hover{transform:translateY(-2px); background:#188a43;}
+  .btn-wa svg{width:20px; height:20px; fill:#fff;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line); padding:44px 0 36px; position:relative;}
+  footer::before{content:""; position:absolute; top:-1px; left:0; width:100%; height:2px; background:linear-gradient(90deg, transparent, var(--gold), transparent);}
+  .foot-wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px;}
+  .foot-links{display:flex; gap:26px;}
+  .foot-links a{font-size:0.9rem; color:var(--ink-soft);}
+  .foot-links a:hover{color:var(--blue);}
+  footer .copy{font-size:0.85rem; color:#8792a8;}
+
+  /* ---------- FLOATING WHATSAPP ---------- */
+  .fab-wa{
+    position:fixed; bottom:26px; right:26px; z-index:60;
+    width:62px; height:62px; border-radius:50%; background:#1ea952;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 30px rgba(30,169,82,0.4);
+    animation:fabPulse 2.8s ease-in-out infinite;
+  }
+  .fab-wa svg{width:30px; height:30px; fill:#fff;}
+  @keyframes fabPulse{
+    0%{box-shadow:0 10px 30px rgba(30,169,82,0.4), 0 0 0 0 rgba(30,169,82,0.5);}
+    70%{box-shadow:0 10px 30px rgba(30,169,82,0.4), 0 0 0 14px rgba(30,169,82,0);}
+    100%{box-shadow:0 10px 30px rgba(30,169,82,0.4), 0 0 0 0 rgba(30,169,82,0);}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .port-grid{grid-template-columns:repeat(2,1fr);}
+    .why-wrap{grid-template-columns:1fr;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{height:280px; order:-1;}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none;}
+    .menu-btn{display:block;}
+    .services-grid{grid-template-columns:1fr;}
+    .port-grid{grid-template-columns:1fr;}
+    .cta-band{padding:40px 26px;}
+    .section{padding:70px 0;}
+    .wrap{padding:0 20px;}
+    .lang-switch button{padding:6px 9px; font-size:0.75rem;}
+    .tech-chip{font-size:0.68rem; padding:6px 10px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .btn-glow, .fab-wa{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="blob-layer">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo"><span class="logo-main">JERRY <span>CREATIVE</span></span><span class="logo-sub">CREATIVE STUDIO</span></a>
+    <div class="nav-links">
+      <a href="#servicio" data-i18n="nav.services">Servicio</a>
+      <a href="#portafolio" data-i18n="nav.portfolio">Portafolio</a>
+      <a href="#pakico" data-i18n="nav.why">Pakico Jerry</a>
+      <a href="#contacto" class="nav-cta" data-i18n="nav.cta">Pidi Cotizacion</a>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button data-lang="pap" class="active">PAP</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="nl">NL</button>
+      <button data-lang="es">ES</button>
+    </div>
+    <button class="menu-btn" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0a1220" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+</header>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span data-i18n="marquee.1">Film & Photo</span>
+    <span data-i18n="marquee.2">Branding & Design</span>
+    <span data-i18n="marquee.3">3D & AI Visualization</span>
+    <span data-i18n="marquee.4">Digital Creative Solutions</span>
+    <span data-i18n="marquee.1">Film & Photo</span>
+    <span data-i18n="marquee.2">Branding & Design</span>
+    <span data-i18n="marquee.3">3D & AI Visualization</span>
+    <span data-i18n="marquee.4">Digital Creative Solutions</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Studio multimedia y 3D na Aruba</span><span class="cursor">_</span></span>
+      <h1 data-i18n-html="hero.h1">Mustra bo negoshi na un <span class="u">nivel mundial.</span></h1>
+      <p class="lead" data-i18n="hero.lead">Jerry Creative ta combina produccion cinematográfico, branding y 3D visualization pa duna bo negoshi riba Aruba un presencia di nivel mundial — y pa captura e momentonan mas importante di bo bida cu e cuidado cu nan merece.</p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn-glow">
+          <span data-i18n="hero.cta1">Pidi bo cotizacion gratis</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#portafolio" class="btn-ghost" data-i18n="hero.cta2">Mira portafolio</a>
+      </div>
+      <div class="tech-stack">
+        <span class="tech-chip" data-i18n="chip.1">FILM & PHOTO</span>
+        <span class="tech-chip" data-i18n="chip.2">BRANDING & DESIGN</span>
+        <span class="tech-chip" data-i18n="chip.3">3D & AI VISUALIZATION</span>
+        <span class="tech-chip" data-i18n="chip.4">DIGITAL CREATIVE</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="lens l1"></div>
+      <div class="lens l2"></div>
+      <div class="lens l3"></div>
+      <div class="orbit-tag t1"><span class="sw"></span><span data-i18n="hero.tag1">Cinematic Production</span></div>
+      <div class="orbit-tag t2"><span class="sw"></span><span data-i18n="hero.tag2">3D Visualization</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="servicio">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 data-i18n="services.title">Servicio nan.</h2>
+      <p data-i18n="services.sub">Cuater disciplina, un solo standard: calidad top pa mustra bo mihor cara na mundo.</p>
+    </div>
+    <div class="services-grid reveal-stagger">
+      <div class="svc-card r-item">
+        <span class="svc-num">01</span>
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+        <h3 data-i18n="services.s1.title">Film & Photo</h3>
+        <p data-i18n="services.s1.body">Produccion cinematográfico pa marca y momento importante.</p>
+        <ul class="svc-list">
+          <li data-i18n="services.s1.b1">Comercial</li>
+          <li data-i18n="services.s1.b2">Casamento</li>
+          <li data-i18n="services.s1.b3">Contenido</li>
+        </ul>
+      </div>
+      <div class="svc-card r-item">
+        <span class="svc-num">02</span>
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10.5" r="1"/><path d="M12 21a4 4 0 0 1-4-4 2 2 0 0 1 2-2h4a2 2 0 0 0 2-2 5 5 0 0 0-5-5"/></svg></div>
+        <h3 data-i18n="services.s2.title">Branding &amp; Design</h3>
+        <p data-i18n="services.s2.body">Identidad visual completo pa bo negoshi.</p>
+        <ul class="svc-list">
+          <li data-i18n="services.s2.b1">Logo</li>
+          <li data-i18n="services.s2.b2">Flyer</li>
+          <li data-i18n="services.s2.b3">Identidad Visual</li>
+        </ul>
+      </div>
+      <div class="svc-card r-item">
+        <span class="svc-num">03</span>
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div>
+        <h3 data-i18n="services.s3.title">3D & AI Visualization</h3>
+        <p data-i18n="services.s3.body">Rendering hyper-realistic pa mustra loke no ta existi ainda.</p>
+        <ul class="svc-list">
+          <li data-i18n="services.s3.b1">Cas</li>
+          <li data-i18n="services.s3.b2">Concepto</li>
+          <li data-i18n="services.s3.b3">Arquitectura</li>
+        </ul>
+      </div>
+      <div class="svc-card r-item">
+        <span class="svc-num">04</span>
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 6-7"/></svg></div>
+        <h3 data-i18n="services.s4.title">Digital Creative Solutions</h3>
+        <p data-i18n="services.s4.body">Contenido creativo pa haci bo marca crece online.</p>
+        <ul class="svc-list">
+          <li data-i18n="services.s4.b1">Contenido di Marketing</li>
+          <li data-i18n="services.s4.b2">Social Media</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="portafolio">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 data-i18n="portfolio.title">Portafolio.</h2>
+      <p data-i18n="portfolio.sub">Un vista rapido di e tipo di trabou cu nos gusta traha — kada proyecto ta wordu trahá específicamente pa bo marca.</p>
+    </div>
+    <div class="port-grid reveal-stagger">
+      <a class="port-card p1 r-item" href="#contacto">
+        <div class="glowshape"></div><div class="shine"></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+        <div>
+          <div class="port-tag" data-i18n="portfolio.p1.tag">Cinematic Production</div>
+          <h4 data-i18n="portfolio.p1.title">Film & Photo</h4>
+        </div>
+      </a>
+      <a class="port-card p2 r-item" href="#contacto">
+        <div class="glowshape"></div><div class="shine"></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+        <div>
+          <div class="port-tag" data-i18n="portfolio.p2.tag">Visual Identity</div>
+          <h4 data-i18n="portfolio.p2.title">Branding & Design</h4>
+        </div>
+      </a>
+      <a class="port-card p3 r-item" href="#contacto">
+        <div class="glowshape"></div><div class="shine"></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+        <div>
+          <div class="port-tag" data-i18n="portfolio.p3.tag">Real Estate</div>
+          <h4 data-i18n="portfolio.p3.title">3D & AI Visualization</h4>
+        </div>
+      </a>
+      <a class="port-card p4 r-item" href="#contacto">
+        <div class="glowshape"></div><div class="shine"></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+        <div>
+          <div class="port-tag" data-i18n="portfolio.p4.tag">Marketing & Social</div>
+          <h4 data-i18n="portfolio.p4.title">Digital Creative Solutions</h4>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pakico">
+  <div class="wrap why-wrap">
+    <div>
+      <div class="head" style="margin-bottom:8px;">
+        <h2 data-i18n="why.title">Pakico Jerry Creative.</h2>
+      </div>
+      <div class="why-list reveal">
+        <div class="why-item">
+          <div class="num">01</div>
+          <div>
+            <h3 data-i18n="why.w1.title">Un solo persona, tur bo vision</h3>
+            <p data-i18n="why.w1.body">Di e idea inicial te cu entrega final, Jerry ta guia cada proyecto personalmente.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="num">02</div>
+          <div>
+            <h3 data-i18n="why.w2.title">Equipo di nivel professional</h3>
+            <p data-i18n="why.w2.body">Camara, lens y software di 3D rendering na e mihor nivel cu tin disponibel na Aruba.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="num">03</div>
+          <div>
+            <h3 data-i18n="why.w3.title">Entrega rapido, calidad sin compromiso</h3>
+            <p data-i18n="why.w3.body">Bo timeline ta importante, nos ta traha efficiente sin baha e calidad final.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <div>
+        <div class="big">100%</div>
+        <div class="cap" data-i18n="why.stat0">Enfoke riba calidad cinematográfico</div>
+      </div>
+      <div class="why-stats">
+        <div>
+          <div class="big" style="font-size:2.2rem;">4</div>
+          <div class="cap" data-i18n="why.stat1">Disciplina creativo bou di un dak</div>
+        </div>
+        <div>
+          <div class="big" style="font-size:2.2rem;">1:1</div>
+          <div class="cap" data-i18n="why.stat2">Atencion directo cu Jerry</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="contacto">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div>
+        <h2 data-i18n="cta.title">Kla pa cuminsa bo proyecto?</h2>
+        <p data-i18n="cta.sub">Manda un mensahe via WhatsApp pa un cotizacion rapido, of manda email cu detaje di bo proyecto.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="https://wa.me/2975670722" class="btn-wa wa-link" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.62 1.36 5.13L2 22l5.1-1.34a9.9 9.9 0 0 0 4.94 1.31h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.93 1.36-.5.06-1.02.28-3.42-.71-2.88-1.19-4.72-4.1-4.87-4.29-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.37.24-.27.53-.34.7-.34.18 0 .35 0 .5.01.16.01.38-.06.6.45.24.56.79 1.94.86 2.08.07.14.12.3.02.48-.1.19-.15.3-.29.46-.14.16-.3.36-.43.48-.14.14-.29.29-.13.57.17.28.74 1.22 1.6 1.98 1.1.98 2.02 1.29 2.3 1.43.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.23.63-.14.26.1 1.63.77 1.9.91.28.14.46.21.53.33.07.12.07.68-.17 1.36z"/></svg>
+          <span data-i18n="cta.wa">WhatsApp Jerry</span>
+        </a>
+        <a href="mailto:info@jerrycreative.aw" class="btn-ghost">info@jerrycreative.aw</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-wrap">
+    <a href="#" class="logo"><span class="logo-main" style="font-size:1rem;">JERRY <span>CREATIVE</span></span><span class="logo-sub">CREATIVE STUDIO</span></a>
+    <div class="foot-links">
+      <a href="#servicio" data-i18n="nav.services">Servicio</a>
+      <a href="#portafolio" data-i18n="nav.portfolio">Portafolio</a>
+      <a href="#contacto" data-i18n="footer.contact">Contacto</a>
+    </div>
+    <div class="copy">© 2026 Jerry Creative, Aruba.</div>
+  </div>
+</footer>
+
+<a class="fab-wa wa-link" href="https://wa.me/2975670722" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.62 1.36 5.13L2 22l5.1-1.34a9.9 9.9 0 0 0 4.94 1.31h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.93 1.36-.5.06-1.02.28-3.42-.71-2.88-1.19-4.72-4.1-4.87-4.29-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.37.24-.27.53-.34.7-.34.18 0 .35 0 .5.01.16.01.38-.06.6.45.24.56.79 1.94.86 2.08.07.14.12.3.02.48-.1.19-.15.3-.29.46-.14.16-.3.36-.43.48-.14.14-.29.29-.13.57.17.28.74 1.22 1.6 1.98 1.1.98 2.02 1.29 2.3 1.43.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.23.63-.14.26.1 1.63.77 1.9.91.28.14.46.21.53.33.07.12.07.68-.17 1.36z"/></svg>
+</a>
+
+<script>
+const WA_TEXT = {
+  pap: "Hola Jerry, mi ta interesa den boso servicio.",
+  en: "Hi Jerry, I'm interested in your services.",
+  nl: "Hoi Jerry, ik ben geïnteresseerd in jullie diensten.",
+  es: "Hola Jerry, estoy interesado en sus servicios."
+};
+
+const I18N = {
+  pap: {
+    "nav.services":"Servicio","nav.portfolio":"Portafolio","nav.why":"Pakico Jerry","nav.cta":"Pidi Cotizacion",
+    "marquee.1":"Film & Photo","marquee.2":"Branding & Design","marquee.3":"3D & AI Visualization","marquee.4":"Digital Creative Solutions",
+    "hero.eyebrow":"Jerry Creative — Aruba",
+    "hero.h1":'Unda bo marca ta bira <span class="u">cinema.</span>',
+    "hero.lead":"Jerry Creative ta combina produccion cinematográfico, branding y 3D visualization pa duna bo negoshi riba Aruba un presencia di nivel mundial — y pa captura e momentonan mas importante di bo bida cu e cuidado cu nan merece.",
+    "chip.1":"FILM & PHOTO","chip.2":"BRANDING & DESIGN","chip.3":"3D & AI VISUALIZATION","chip.4":"DIGITAL CREATIVE",
+    "hero.cta1":"Pidi bo cotizacion gratis","hero.cta2":"Mira portafolio",
+    "hero.tag1":"Cinematic Production","hero.tag2":"3D Visualization",
+    "services.title":"Servicio nan.","services.sub":"Cuater disciplina, un solo standard: calidad top pa mustra bo mihor cara na mundo.",
+    "services.s1.title":"Film & Photo","services.s1.body":"Produccion cinematográfico pa marca y momento importante.","services.s1.b1":"Comercial","services.s1.b2":"Casamento","services.s1.b3":"Contenido",
+    "services.s2.title":"Branding & Design","services.s2.body":"Identidad visual completo pa bo negoshi.","services.s2.b1":"Logo","services.s2.b2":"Flyer","services.s2.b3":"Identidad Visual",
+    "services.s3.title":"3D & AI Visualization","services.s3.body":"Rendering hyper-realistic pa mustra loke no ta existi ainda.","services.s3.b1":"Cas","services.s3.b2":"Concepto","services.s3.b3":"Arquitectura",
+    "services.s4.title":"Digital Creative Solutions","services.s4.body":"Contenido creativo pa haci bo marca crece online.","services.s4.b1":"Contenido di Marketing","services.s4.b2":"Social Media",
+    "portfolio.title":"Portafolio.","portfolio.sub":"Un vista rapido di e tipo di trabou cu nos gusta traha — kada proyecto ta wordu trahá específicamente pa bo marca.",
+    "portfolio.p1.tag":"Produccion Cinematográfico","portfolio.p1.title":"Film & Photo",
+    "portfolio.p2.tag":"Identidad Visual","portfolio.p2.title":"Branding & Design",
+    "portfolio.p3.tag":"Real Estate","portfolio.p3.title":"3D & AI Visualization",
+    "portfolio.p4.tag":"Marketing & Social","portfolio.p4.title":"Digital Creative Solutions",
+    "why.title":"Pakico Jerry Creative.",
+    "why.w1.title":"Un solo persona, tur bo vision","why.w1.body":"Di e idea inicial te cu entrega final, Jerry ta guia cada proyecto personalmente.",
+    "why.w2.title":"Equipo di nivel professional","why.w2.body":"Camara, lens y software di 3D rendering na e mihor nivel cu tin disponibel na Aruba.",
+    "why.w3.title":"Entrega rapido, calidad sin compromiso","why.w3.body":"Bo timeline ta importante, nos ta traha efficiente sin baha e calidad final.",
+    "why.stat0":"Enfoke riba calidad cinematográfico","why.stat1":"Disciplina creativo bou di un dak","why.stat2":"Atencion directo cu Jerry",
+    "cta.title":"Kla pa cuminsa bo proyecto?","cta.sub":"Manda un mensahe via WhatsApp pa un cotizacion rapido, of manda email cu detaje di bo proyecto.","cta.wa":"WhatsApp Jerry",
+    "footer.contact":"Contacto"
+  },
+  en: {
+    "nav.services":"Services","nav.portfolio":"Portfolio","nav.why":"Why Jerry","nav.cta":"Get a Quote",
+    "marquee.1":"Film & Photo","marquee.2":"Branding & Design","marquee.3":"3D & AI Visualization","marquee.4":"Digital Creative Solutions",
+    "hero.eyebrow":"Jerry Creative — Aruba",
+    "hero.h1":'Where your brand becomes <span class="u">cinema.</span>',
+    "hero.lead":"Jerry Creative blends cinematic production, branding, and 3D visualization to give your business on Aruba a world-class presence — and to capture life's most important moments with the care they deserve.",
+    "chip.1":"FILM & PHOTO","chip.2":"BRANDING & DESIGN","chip.3":"3D & AI VISUALIZATION","chip.4":"DIGITAL CREATIVE",
+    "hero.cta1":"Get your free quote","hero.cta2":"View portfolio",
+    "hero.tag1":"Cinematic Production","hero.tag2":"3D Visualization",
+    "services.title":"Services.","services.sub":"Four disciplines, one standard: top-tier quality that shows your best side to the world.",
+    "services.s1.title":"Film & Photo","services.s1.body":"Cinematic production for brands and life's biggest moments.","services.s1.b1":"Commercials","services.s1.b2":"Weddings","services.s1.b3":"Content",
+    "services.s2.title":"Branding & Design","services.s2.body":"A complete visual identity for your business.","services.s2.b1":"Logo","services.s2.b2":"Flyers","services.s2.b3":"Visual Identity",
+    "services.s3.title":"3D & AI Visualization","services.s3.body":"Hyper-realistic renders that show what doesn't exist yet.","services.s3.b1":"Houses","services.s3.b2":"Concepts","services.s3.b3":"Architecture",
+    "services.s4.title":"Digital Creative Solutions","services.s4.body":"Creative content that grows your brand online.","services.s4.b1":"Marketing Content","services.s4.b2":"Social Media",
+    "portfolio.title":"Portfolio.","portfolio.sub":"A quick look at the kind of work we love to make — every project is built specifically for your brand.",
+    "portfolio.p1.tag":"Cinematic Production","portfolio.p1.title":"Film & Photo",
+    "portfolio.p2.tag":"Visual Identity","portfolio.p2.title":"Branding & Design",
+    "portfolio.p3.tag":"Real Estate","portfolio.p3.title":"3D & AI Visualization",
+    "portfolio.p4.tag":"Marketing & Social","portfolio.p4.title":"Digital Creative Solutions",
+    "why.title":"Why Jerry Creative.",
+    "why.w1.title":"One person, your whole vision","why.w1.body":"From the first idea to final delivery, Jerry personally guides every project.",
+    "why.w2.title":"Professional-grade equipment","why.w2.body":"Cameras, lenses, and 3D rendering software at the highest level available in Aruba.",
+    "why.w3.title":"Fast delivery, no compromise on quality","why.w3.body":"Your timeline matters — we work efficiently without lowering the final quality.",
+    "why.stat0":"Focused on cinematic-level quality","why.stat1":"Creative disciplines under one roof","why.stat2":"Direct attention from Jerry",
+    "cta.title":"Ready to start your project?","cta.sub":"Send a message on WhatsApp for a quick quote, or email us the details of your project.","cta.wa":"WhatsApp Jerry",
+    "footer.contact":"Contact"
+  },
+  nl: {
+    "nav.services":"Diensten","nav.portfolio":"Portfolio","nav.why":"Waarom Jerry","nav.cta":"Offerte Aanvragen",
+    "marquee.1":"Film & Foto","marquee.2":"Branding & Design","marquee.3":"3D & AI Visualisatie","marquee.4":"Digital Creative Solutions",
+    "hero.eyebrow":"Jerry Creative — Aruba",
+    "hero.h1":'Waar je merk <span class="u">cinema</span> wordt.',
+    "hero.lead":"Jerry Creative combineert cinematografische productie, branding en 3D-visualisatie om je bedrijf op Aruba een wereldklasse uitstraling te geven — en om de belangrijkste momenten van je leven vast te leggen zoals ze verdienen.",
+    "chip.1":"FILM & PHOTO","chip.2":"BRANDING & DESIGN","chip.3":"3D & AI VISUALISATIE","chip.4":"DIGITAL CREATIVE",
+    "hero.cta1":"Vraag een gratis offerte aan","hero.cta2":"Bekijk portfolio",
+    "hero.tag1":"Cinematic Production","hero.tag2":"3D Visualisatie",
+    "services.title":"Diensten.","services.sub":"Vier disciplines, één standaard: topkwaliteit die je beste kant aan de wereld laat zien.",
+    "services.s1.title":"Film & Foto","services.s1.body":"Cinematografische productie voor merken en de belangrijkste momenten van het leven.","services.s1.b1":"Commercials","services.s1.b2":"Bruiloften","services.s1.b3":"Content",
+    "services.s2.title":"Branding & Design","services.s2.body":"Een complete visuele identiteit voor je bedrijf.","services.s2.b1":"Logo","services.s2.b2":"Flyers","services.s2.b3":"Huisstijl",
+    "services.s3.title":"3D & AI Visualisatie","services.s3.body":"Hyperrealistische renders die laten zien wat nog niet bestaat.","services.s3.b1":"Huizen","services.s3.b2":"Concepten","services.s3.b3":"Architectuur",
+    "services.s4.title":"Digital Creative Solutions","services.s4.body":"Creatieve content die je merk online laat groeien.","services.s4.b1":"Marketingcontent","services.s4.b2":"Social Media",
+    "portfolio.title":"Portfolio.","portfolio.sub":"Een snelle blik op het soort werk dat we graag maken — elk project wordt specifiek voor jouw merk gebouwd.",
+    "portfolio.p1.tag":"Cinematografische Productie","portfolio.p1.title":"Film & Foto",
+    "portfolio.p2.tag":"Visuele Identiteit","portfolio.p2.title":"Branding & Design",
+    "portfolio.p3.tag":"Vastgoed","portfolio.p3.title":"3D & AI Visualisatie",
+    "portfolio.p4.tag":"Marketing & Social","portfolio.p4.title":"Digital Creative Solutions",
+    "why.title":"Waarom Jerry Creative.",
+    "why.w1.title":"Eén persoon, jouw hele visie","why.w1.body":"Van het eerste idee tot de uiteindelijke oplevering begeleidt Jerry elk project persoonlijk.",
+    "why.w2.title":"Professionele apparatuur","why.w2.body":"Camera's, lenzen en 3D-rendersoftware op het hoogste niveau dat beschikbaar is op Aruba.",
+    "why.w3.title":"Snelle levering, geen concessies aan kwaliteit","why.w3.body":"Jouw planning is belangrijk — we werken efficiënt zonder de eindkwaliteit te verlagen.",
+    "why.stat0":"Gericht op cinematische kwaliteit","why.stat1":"Creatieve disciplines onder één dak","why.stat2":"Directe aandacht van Jerry",
+    "cta.title":"Klaar om je project te starten?","cta.sub":"Stuur een bericht via WhatsApp voor een snelle offerte, of e-mail ons de details van je project.","cta.wa":"WhatsApp Jerry",
+    "footer.contact":"Contact"
+  },
+  es: {
+    "nav.services":"Servicios","nav.portfolio":"Portafolio","nav.why":"Por qué Jerry","nav.cta":"Solicitar Cotización",
+    "marquee.1":"Film & Photo","marquee.2":"Branding & Design","marquee.3":"3D & AI Visualization","marquee.4":"Digital Creative Solutions",
+    "hero.eyebrow":"Jerry Creative — Aruba",
+    "hero.h1":'Donde tu marca se convierte en <span class="u">cine.</span>',
+    "hero.lead":"Jerry Creative combina producción cinematográfica, branding y visualización 3D para darle a tu negocio en Aruba una presencia de nivel mundial — y para capturar los momentos más importantes de tu vida con el cuidado que merecen.",
+    "chip.1":"FILM & PHOTO","chip.2":"BRANDING & DESIGN","chip.3":"3D & AI VISUALIZATION","chip.4":"DIGITAL CREATIVE",
+    "hero.cta1":"Solicita tu cotización gratis","hero.cta2":"Ver portafolio",
+    "hero.tag1":"Cinematic Production","hero.tag2":"3D Visualization",
+    "services.title":"Servicios.","services.sub":"Cuatro disciplinas, un solo estándar: calidad de primer nivel que muestra tu mejor cara al mundo.",
+    "services.s1.title":"Film & Photo","services.s1.body":"Producción cinematográfica para marcas y los momentos más importantes de la vida.","services.s1.b1":"Comerciales","services.s1.b2":"Bodas","services.s1.b3":"Contenido",
+    "services.s2.title":"Branding & Design","services.s2.body":"Una identidad visual completa para tu negocio.","services.s2.b1":"Logotipos","services.s2.b2":"Volantes","services.s2.b3":"Identidad Visual",
+    "services.s3.title":"3D & AI Visualization","services.s3.body":"Renders hiperrealistas que muestran lo que aún no existe.","services.s3.b1":"Casas","services.s3.b2":"Conceptos","services.s3.b3":"Arquitectura",
+    "services.s4.title":"Digital Creative Solutions","services.s4.body":"Contenido creativo que hace crecer tu marca en línea.","services.s4.b1":"Contenido de Marketing","services.s4.b2":"Redes Sociales",
+    "portfolio.title":"Portafolio.","portfolio.sub":"Un vistazo rápido al tipo de trabajo que nos encanta hacer — cada proyecto se crea específicamente para tu marca.",
+    "portfolio.p1.tag":"Producción Cinematográfica","portfolio.p1.title":"Film & Photo",
+    "portfolio.p2.tag":"Identidad Visual","portfolio.p2.title":"Branding & Design",
+    "portfolio.p3.tag":"Bienes Raíces","portfolio.p3.title":"3D & AI Visualization",
+    "portfolio.p4.tag":"Marketing & Social","portfolio.p4.title":"Digital Creative Solutions",
+    "why.title":"Por qué Jerry Creative.",
+    "why.w1.title":"Una sola persona, toda tu visión","why.w1.body":"Desde la idea inicial hasta la entrega final, Jerry guía cada proyecto personalmente.",
+    "why.w2.title":"Equipo de nivel profesional","why.w2.body":"Cámaras, lentes y software de renderizado 3D del más alto nivel disponible en Aruba.",
+    "why.w3.title":"Entrega rápida, sin comprometer la calidad","why.w3.body":"Tu cronograma importa — trabajamos de forma eficiente sin bajar la calidad final.",
+    "why.stat0":"Enfocados en calidad cinematográfica","why.stat1":"Disciplinas creativas bajo un mismo techo","why.stat2":"Atención directa con Jerry",
+    "cta.title":"¿Listo para comenzar tu proyecto?","cta.sub":"Envía un mensaje por WhatsApp para una cotización rápida, o escríbenos por correo con los detalles de tu proyecto.","cta.wa":"WhatsApp Jerry",
+    "footer.contact":"Contacto"
+  }
+};
+
+function setLang(lang){
+  const dict = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-html');
+    if(dict[key]) el.innerHTML = dict[key];
+  });
+  document.querySelectorAll('.lang-switch button').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+  document.querySelectorAll('.wa-link').forEach(a=>{
+    a.href = "https://wa.me/2975670722?text=" + encodeURIComponent(WA_TEXT[lang]);
+  });
+  document.documentElement.lang = lang;
+}
+
+document.querySelectorAll('.lang-switch button').forEach(btn=>{
+  btn.addEventListener('click', ()=> setLang(btn.getAttribute('data-lang')));
+});
+
+document.querySelectorAll('.menu-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const links = document.querySelector('.nav-links');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.position='absolute'; links.style.top='78px'; links.style.left='0';
+    links.style.right='0'; links.style.background='#fff'; links.style.flexDirection='column';
+    links.style.padding='20px 32px'; links.style.borderBottom='1px solid #e2eaf5';
+  });
+});
+
+setLang('pap');
+
+/* Scroll reveal */
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in-view');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.15});
+document.querySelectorAll('.reveal, .reveal-stagger').forEach(el=> revealObserver.observe(el));
+
+/* Nav shadow on scroll */
+const headerEl = document.querySelector('header');
+window.addEventListener('scroll', ()=>{
+  headerEl.classList.toggle('scrolled', window.scrollY > 12);
+}, {passive:true});
+
+/* Hero lens parallax on mouse move */
+const heroVisual = document.querySelector('.hero-visual');
+if(heroVisual){
+  heroVisual.addEventListener('mousemove', (e)=>{
+    const rect = heroVisual.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width/2) / rect.width;
+    const y = (e.clientY - rect.top - rect.height/2) / rect.height;
+    heroVisual.querySelectorAll('.lens').forEach((lens, i)=>{
+      const depth = (i+1) * 10;
+      lens.style.transform = `translate(${x*depth}px, ${y*depth}px)`;
+    });
+    heroVisual.querySelectorAll('.orbit-tag').forEach((tag, i)=>{
+      const depth = (i+1) * 14;
+      tag.style.transform = `translate(${x*depth}px, ${y*depth}px)`;
+    });
+  });
+  heroVisual.addEventListener('mouseleave', ()=>{
+    heroVisual.querySelectorAll('.lens, .orbit-tag').forEach(el=> el.style.transform = 'translate(0,0)');
+  });
+}
+</script>
+
+</body>
+</html>
