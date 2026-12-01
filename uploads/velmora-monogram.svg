@@ -1,7 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="title">
-  <title id="title">VELMORA gold curved V emblem</title>
-  <g fill="none" stroke="#B89B5E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M38 25 C58 27 72 53 100 158"/>
-    <path d="M162 25 C142 27 128 53 100 158"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="title desc">
+  <title id="title">VELMORA signature V emblem</title>
+  <desc id="desc">Elegant serif V with three flowing wave ribbons crossing its lower center, matching the VELMORA restaurant wall emblem.</desc>
+  <g fill="none" stroke="#B89B5E" stroke-linecap="square" stroke-linejoin="round">
+    <path d="M43 25 L100 174 L157 25" stroke-width="8"/>
+    <path d="M31 25 H57 M143 25 H169" stroke-width="5"/>
+    <path d="M62 82 C79 84 91 101 105 103 C120 105 131 90 144 82" stroke-width="5.5"/>
+    <path d="M68 99 C84 102 94 116 107 119 C120 121 130 109 139 101" stroke-width="5"/>
+    <path d="M76 115 C89 119 97 132 108 134 C118 136 125 127 133 119" stroke-width="4.5"/>
   </g>
 </svg>
