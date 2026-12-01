@@ -1,15 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="title">
-  <title id="title">VELMORA gold wave V monogram</title>
-  <defs>
-    <mask id="wave-cutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
-      <rect width="200" height="200" fill="#000"/>
-      <path d="M27 25 C43 25 55 29 64 47 L100 137 C113 108 137 50 147 32 C155 26 165 25 173 25 C153 68 126 132 104 176 C102 181 98 181 96 176 C73 132 47 69 27 25Z" fill="#fff"/>
-      <g fill="none" stroke="#000" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M47 78 C70 68 84 91 105 94 C124 97 137 79 153 70"/>
-        <path d="M56 98 C77 89 89 108 106 111 C122 114 133 99 145 91"/>
-        <path d="M65 118 C83 111 92 126 105 129 C116 132 125 120 136 112"/>
-      </g>
-    </mask>
-  </defs>
-  <path d="M27 25 C43 25 55 29 64 47 L100 137 C113 108 137 50 147 32 C155 26 165 25 173 25 C153 68 126 132 104 176 C102 181 98 181 96 176 C73 132 47 69 27 25Z" fill="#B89B5E" mask="url(#wave-cutouts)"/>
+  <title id="title">VELMORA gold curved V emblem</title>
+  <g fill="none" stroke="#B89B5E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M38 25 C58 27 72 53 100 158"/>
+    <path d="M162 25 C142 27 128 53 100 158"/>
+  </g>
 </svg>
