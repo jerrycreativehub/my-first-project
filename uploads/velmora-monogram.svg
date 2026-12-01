@@ -1,14 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 112" role="img" aria-labelledby="title desc">
-  <title id="title">VELMORA emblem</title>
-  <desc id="desc">The VELMORA V monogram: a sculpted serif V with three flowing wave-shaped cutouts through its center.</desc>
-  <defs>
-    <mask id="wave-cutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="112">
-      <rect width="100" height="112" fill="#fff"/>
-      <path d="M29 39 C37 39 40 47 49 48 C58 49 64 40 72 39" fill="none" stroke="#000" stroke-width="3.8" stroke-linecap="round"/>
-      <path d="M33 49 C40 49 43 57 51 58 C59 59 64 51 69 49" fill="none" stroke="#000" stroke-width="3.8" stroke-linecap="round"/>
-      <path d="M37 59 C43 59 46 67 52 68 C58 69 62 62 66 59" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round"/>
-    </mask>
-  </defs>
-  <path d="M8 7 H31 L50 57 L69 7 H92 L56 98 C54 104 52 109 50 112 C48 109 46 104 44 98 Z"
-        fill="#B89B5E" mask="url(#wave-cutouts)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 334" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">VELMORA original V emblem</title>
+  <desc id="desc">The approved VELMORA monogram, traced from the supplied original transparent logo artwork, with its three flowing wave cutouts.</desc>
+  <path fill="#E3CB9D" fill-rule="evenodd" d="M 1 1 L 1 6 L 2 7 L 5 7 L 14 11 L 22 18 L 29 28 L 54 85 L 70 126 L 79 144 L 93 163 L 102 171 L 119 181 L 168 196 L 178 201 L 187 208 L 192 216 L 193 220 L 192 234 L 185 252 L 177 267 L 175 268 L 149 210 L 140 203 L 123 195 L 103 189 L 98 189 L 120 238 L 122 245 L 129 259 L 160 332 L 161 332 L 171 310 L 201 235 L 208 221 L 210 214 L 208 203 L 205 197 L 199 191 L 188 185 L 178 182 L 151 178 L 128 173 L 112 167 L 100 160 L 88 149 L 76 132 L 68 113 L 66 101 L 67 100 L 73 112 L 81 124 L 97 140 L 112 149 L 126 155 L 141 160 L 153 162 L 157 164 L 183 169 L 201 177 L 212 188 L 215 195 L 216 204 L 222 189 L 222 172 L 217 159 L 211 152 L 202 147 L 192 144 L 149 138 L 127 133 L 110 127 L 106 124 L 109 122 L 112 122 L 128 116 L 145 112 L 170 112 L 184 115 L 199 121 L 216 133 L 226 144 L 233 158 L 263 81 L 271 64 L 279 42 L 287 26 L 299 13 L 306 9 L 318 6 L 318 1 L 239 1 L 239 6 L 252 9 L 257 12 L 263 18 L 266 26 L 266 32 L 256 64 L 249 80 L 237 114 L 234 119 L 233 124 L 227 136 L 225 135 L 216 121 L 204 110 L 192 103 L 172 97 L 155 96 L 154 97 L 144 98 L 127 105 L 125 107 L 112 113 L 105 115 L 96 115 L 84 111 L 73 101 L 74 99 L 80 104 L 86 107 L 105 108 L 102 98 L 96 86 L 92 74 L 76 37 L 72 24 L 72 18 L 74 13 L 79 8 L 86 6 L 87 1 Z"/>
 </svg>
